@@ -51,7 +51,7 @@ export function validateRecord(key: string, raw: string) {
     if (!Array.isArray(value) || parsed.length !== value.length) throw new Error('Sloth AI qeydləri uyğun deyil.');
   }
   else if (key === 'perashki:calendar:v1') {
-    if (!value || value.version !== 1 || ![2026, 2027].includes(value.year)) throw new Error('Təqvim məlumatı uyğun deyil.');
+    if (!value || value.version !== 1 || ![2024, 2025, 2026, 2027].includes(value.year)) throw new Error('Təqvim məlumatı uyğun deyil.');
     if (value.month !== undefined && (!Number.isInteger(value.month) || value.month < 0 || value.month > 11)) throw new Error('Təqvim ayı uyğun deyil.');
   }
   else if (key === 'perashki:workspace:v1') {

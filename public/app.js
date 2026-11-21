@@ -25,7 +25,7 @@ const tools = [
   { id: 'sprint-pointer', name: 'SprintPointer', icon: 'cards', description: 'Azure DevOps üçün iş təsviri, qəbul meyarları, müddət və Story Point hazırla.', category: 'İşlərin hazırlanması' },
   { id: 'overtimer', name: 'Overtimer', icon: 'clock', description: 'Əlavə iş saatlarını qeyd et, vaxtını və qazancını izlə.', category: 'Vaxtın uçotu' },
   { id: 'level-up', name: 'Level Up', icon: 'learn', description: 'BA və PO bacarıqlarını inkişaf etdir, öz yol xəritənlə öyrən.', category: 'Öyrənmə və inkişaf' },
-  { id: 'calendar', name: 'Təqvim', icon: 'calendar', description: 'Azərbaycanın bayram və xüsusi günlərinə bir yerdən bax.', category: '2026–2027' },
+  { id: 'calendar', name: 'Təqvim', icon: 'calendar', description: 'Azərbaycanın bayram və xüsusi günlərinə bir yerdən bax.', category: '2024–2027' },
   { id: 'todo', name: 'To-do list', icon: 'check', description: 'Tapşırıqlarını sırala, prioritetləri seç və gününü rahat planla.', category: 'Gündəlik planlama' },
 ];
 

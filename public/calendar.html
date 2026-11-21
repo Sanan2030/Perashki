@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azerbaijan Calendar 2026–2027</title>
+    <title>Azerbaijan Calendar 2024–2027</title>
     <style>
         /* --- CSS RESET & BASE STYLES --- */
         * {
@@ -398,6 +398,11 @@
             font-weight: 700;
         }
 
+        .day-cell.swapped {
+            border-style: dashed;
+            border-color: var(--workday-color);
+        }
+
         .day-cell.today {
             border: 2px solid var(--today-color) !important;
             box-shadow: 0 0 12px var(--today-glow);
@@ -707,6 +712,10 @@
                 <span>Special Day (Working)</span>
             </div>
             <div class="legend-item">
+                <div class="legend-swatch swatch-workday" style="border-style: dashed;"></div>
+                <span>Transferred Working Day</span>
+            </div>
+            <div class="legend-item">
                 <div class="legend-swatch swatch-today"></div>
                 <span>Today</span>
             </div>
@@ -751,9 +760,75 @@
         
         // Category 1: Official Public Holidays & Transferred Non-Working Days
         const HOLIDAYS = {
+            2024: {
+                "2024-01-01": { name: "New Year's Day", nonWorking: true, description: "Official non-working celebration of the New Year." },
+                "2024-01-02": { name: "New Year Holiday", nonWorking: true, description: "Official non-working New Year celebration day." },
+                "2024-01-03": { name: "New Year (Transferred Off-Day)", nonWorking: true, description: "Additional off-day of the New Year break in the official 2024 production calendar." },
+                "2024-01-04": { name: "New Year (Transferred Off-Day)", nonWorking: true, description: "Off-day swapped with Saturday, Dec 30, 2023 and Sunday, Jan 7 (Cabinet of Ministers Decision No. 447)." },
+                "2024-01-05": { name: "New Year (Transferred Off-Day)", nonWorking: true, description: "Off-day swapped with Saturday, Dec 30, 2023 and Sunday, Jan 7 (Cabinet of Ministers Decision No. 447)." },
+                "2024-01-20": { name: "Nationwide Day of Mourning (20 January)", nonWorking: true, description: "Martyrs' Day commemorating the victims of Black January 1990. Non-working day in the official production calendar." },
+                "2024-02-07": { name: "Early Presidential Election Day", nonWorking: true, description: "Election day, a non-working day in the official production calendar." },
+                "2024-03-08": { name: "International Women's Day", nonWorking: true, description: "Honoring women's rights and achievements." },
+                "2024-03-20": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2024-03-21": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2024-03-22": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2024-03-23": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2024-03-24": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2024-03-25": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz fell on the weekend." },
+                "2024-03-26": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz fell on the weekend." },
+                "2024-04-10": { name: "Ramadan Bayram", nonWorking: true, description: "Islamic holiday marking the end of Ramadan." },
+                "2024-04-11": { name: "Ramadan Bayram", nonWorking: true, description: "Islamic holiday marking the end of Ramadan." },
+                "2024-04-12": { name: "Ramadan Bayram (Transferred Off-Day)", nonWorking: true, description: "Off-day swapped with Saturday, Apr 6 (Cabinet of Ministers Decision No. 100)." },
+                "2024-05-09": { name: "Victory over Fascism Day", nonWorking: true, description: "Commemorating victory in World War II." },
+                "2024-05-28": { name: "Independence Day", nonWorking: true, description: "Declaration of the Democratic Republic of Azerbaijan (1918)." },
+                "2024-06-15": { name: "National Salvation Day", nonWorking: true, description: "Commemorating the return of Heydar Aliyev to power in 1993." },
+                "2024-06-16": { name: "Gurban Bayram", nonWorking: true, description: "Feast of Sacrifice (Gurban Bayram)." },
+                "2024-06-17": { name: "Gurban Bayram", nonWorking: true, description: "Feast of Sacrifice (Gurban Bayram)." },
+                "2024-06-18": { name: "Gurban Bayram (Transferred Off-Day)", nonWorking: true, description: "Official non-working day added because the holidays fell on the weekend." },
+                "2024-06-19": { name: "Gurban Bayram (Transferred Off-Day)", nonWorking: true, description: "Official non-working day added because the holidays fell on the weekend." },
+                "2024-06-26": { name: "Armed Forces Day", nonWorking: true, description: "Honoring the Military Forces of Azerbaijan." },
+                "2024-11-08": { name: "Victory Day (Zəfər Günü)", nonWorking: true, description: "Celebrating victory in the 2020 Patriotic War." },
+                "2024-11-09": { name: "State Flag Day", nonWorking: true, description: "Honoring the Tricolor State Flag of Azerbaijan." },
+                "2024-11-11": { name: "State Flag Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Saturday, Nov 9." },
+                "2024-12-30": { name: "New Year (Transferred Off-Day)", nonWorking: true, description: "Off-day swapped with Saturday, Dec 28 (Cabinet of Ministers Decision No. 499)." },
+                "2024-12-31": { name: "Solidarity Day of World Azerbaijanis", nonWorking: true, description: "Fostering unity among Azerbaijanis worldwide." }
+            },
+            2025: {
+                "2025-01-01": { name: "New Year's Day", nonWorking: true, description: "Official non-working celebration of the New Year." },
+                "2025-01-02": { name: "New Year Holiday", nonWorking: true, description: "Official non-working New Year celebration day." },
+                "2025-01-03": { name: "New Year (Transferred Off-Day)", nonWorking: true, description: "Off-day swapped with Sunday, Dec 29, 2024 (Cabinet of Ministers Decision No. 499)." },
+                "2025-01-20": { name: "Nationwide Day of Mourning (20 January)", nonWorking: true, description: "Martyrs' Day commemorating the victims of Black January 1990. Non-working day in the official production calendar." },
+                "2025-01-29": { name: "Municipal Election Day", nonWorking: true, description: "Election day, a non-working day in the official production calendar." },
+                "2025-03-08": { name: "International Women's Day", nonWorking: true, description: "Honoring women's rights and achievements." },
+                "2025-03-10": { name: "Women's Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Saturday, March 8." },
+                "2025-03-20": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2025-03-21": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2025-03-22": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2025-03-23": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2025-03-24": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Vernal Equinox and Spring Festival." },
+                "2025-03-25": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz fell on the weekend." },
+                "2025-03-26": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz fell on the weekend." },
+                "2025-03-30": { name: "Ramadan Bayram", nonWorking: true, description: "Islamic holiday marking the end of Ramadan." },
+                "2025-03-31": { name: "Ramadan Bayram", nonWorking: true, description: "Islamic holiday marking the end of Ramadan." },
+                "2025-04-01": { name: "Ramadan Bayram (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Sunday, March 30." },
+                "2025-05-09": { name: "Victory over Fascism Day", nonWorking: true, description: "Commemorating victory in World War II." },
+                "2025-05-28": { name: "Independence Day", nonWorking: true, description: "Declaration of the Democratic Republic of Azerbaijan (1918)." },
+                "2025-06-06": { name: "Gurban Bayram", nonWorking: true, description: "Feast of Sacrifice (Gurban Bayram)." },
+                "2025-06-07": { name: "Gurban Bayram", nonWorking: true, description: "Feast of Sacrifice (Gurban Bayram)." },
+                "2025-06-09": { name: "Gurban Bayram (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Saturday, June 7." },
+                "2025-06-15": { name: "National Salvation Day", nonWorking: true, description: "Commemorating the return of Heydar Aliyev to power in 1993." },
+                "2025-06-16": { name: "National Salvation Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Sunday, June 15." },
+                "2025-06-26": { name: "Armed Forces Day", nonWorking: true, description: "Honoring the Military Forces of Azerbaijan." },
+                "2025-11-08": { name: "Victory Day (Zəfər Günü)", nonWorking: true, description: "Celebrating victory in the 2020 Patriotic War." },
+                "2025-11-09": { name: "State Flag Day", nonWorking: true, description: "Honoring the Tricolor State Flag of Azerbaijan." },
+                "2025-11-10": { name: "Victory Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Saturday, Nov 8." },
+                "2025-11-11": { name: "State Flag Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Sunday, Nov 9." },
+                "2025-12-31": { name: "Solidarity Day of World Azerbaijanis", nonWorking: true, description: "Fostering unity among Azerbaijanis worldwide." }
+            },
             2026: {
                 "2026-01-01": { name: "New Year's Day", nonWorking: true, description: "Official non-working celebration of the New Year." },
                 "2026-01-02": { name: "New Year Holiday", nonWorking: true, description: "Official non-working New Year celebration day." },
+                "2026-01-20": { name: "Nationwide Day of Mourning (20 January)", nonWorking: true, description: "Martyrs' Day commemorating the victims of Black January 1990. Non-working day in the official production calendar." },
                 "2026-03-08": { name: "International Women's Day", nonWorking: true, description: "Honoring women's rights and achievements." },
                 "2026-03-09": { name: "Women's Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Sunday, March 8." },
                 "2026-03-20": { name: "Novruz Holiday / Ramadan Bayram", nonWorking: true, description: "Traditional spring celebration and Ramadan Bayram." },
@@ -763,10 +838,13 @@
                 "2026-03-24": { name: "Novruz Holiday", nonWorking: true, description: "Traditional Spring Festival celebration." },
                 "2026-03-25": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day transferred for Novruz." },
                 "2026-03-26": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day transferred for Novruz." },
+                "2026-03-27": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz and Ramadan Bayram fell on the weekend." },
+                "2026-03-30": { name: "Novruz Transferred Off-Day", nonWorking: true, description: "Official non-working day added because Novruz and Ramadan Bayram fell on the weekend." },
                 "2026-05-09": { name: "Victory over Fascism Day", nonWorking: true, description: "Commemorating victory in World War II." },
                 "2026-05-11": { name: "Victory Day (Transferred Off-Day)", nonWorking: true, description: "Off-day transferred from Saturday, May 9." },
                 "2026-05-27": { name: "Gurban Bayram", nonWorking: true, description: "Feast of Sacrifice (Gurban Bayram)." },
                 "2026-05-28": { name: "Independence Day & Gurban Bayram", nonWorking: true, description: "Declaration of the Democratic Republic of Azerbaijan (1918) & Gurban Bayram." },
+                "2026-05-29": { name: "Gurban Bayram (Transferred Off-Day)", nonWorking: true, description: "Official non-working day added after Gurban Bayram and Independence Day." },
                 "2026-06-15": { name: "National Salvation Day", nonWorking: true, description: "Commemorating the return of Heydar Aliyev to power in 1993." },
                 "2026-06-26": { name: "Armed Forces Day", nonWorking: true, description: "Honoring the Military Forces of Azerbaijan." },
                 "2026-11-08": { name: "Victory Day (Zəfər Günü)", nonWorking: true, description: "Celebrating victory in the 2020 Patriotic War." },
@@ -803,10 +881,21 @@
         };
 
         // Category 2: Special Days THAT REMAIN NORMAL WORKING DAYS
-        // CRITICAL REQUIREMENT: 20 January is strictly a SPECIAL DAY but NOT a non-working day!
+        // NOTE: 20 January (Nationwide Day of Mourning) is a non-working day in the official 2024-2026 production calendars, so it lives in HOLIDAYS for those years.
         const SPECIAL_DAYS = {
+            2024: {
+                "2024-02-26": { name: "Khojaly Genocide Commemoration Day", nonWorking: false, description: "Solemn memorial day honoring victims of the 1992 Khojaly tragedy (Working Day)." },
+                "2024-09-27": { name: "Remembrance Day (Anım Günü)", nonWorking: false, description: "Honoring soldiers and martyrs of the 44-day Patriotic War (Working Day)." },
+                "2024-11-12": { name: "Constitution Day", nonWorking: false, description: "Adoption of the Constitution of independent Azerbaijan in 1995 (Working Day)." },
+                "2024-11-17": { name: "National Revival Day", nonWorking: false, description: "Commemorating the 1988 mass political demonstrations in Baku (Working Day)." }
+            },
+            2025: {
+                "2025-02-26": { name: "Khojaly Genocide Commemoration Day", nonWorking: false, description: "Solemn memorial day honoring victims of the 1992 Khojaly tragedy (Working Day)." },
+                "2025-09-27": { name: "Remembrance Day (Anım Günü)", nonWorking: false, description: "Honoring soldiers and martyrs of the 44-day Patriotic War (Working Day)." },
+                "2025-11-12": { name: "Constitution Day", nonWorking: false, description: "Adoption of the Constitution of independent Azerbaijan in 1995 (Working Day)." },
+                "2025-11-17": { name: "National Revival Day", nonWorking: false, description: "Commemorating the 1988 mass political demonstrations in Baku (Working Day)." }
+            },
             2026: {
-                "2026-01-20": { name: "20 January - National Day of Mourning", nonWorking: false, description: "Martyrs' Day commemorating victims of Black January 1990 Soviet military crackdown. Official Day of Commemoration (Working Day)." },
                 "2026-02-26": { name: "Khojaly Genocide Commemoration Day", nonWorking: false, description: "Solemn memorial day honoring victims of the 1992 Khojaly tragedy (Working Day)." },
                 "2026-09-27": { name: "Remembrance Day (Anım Günü)", nonWorking: false, description: "Honoring soldiers and martyrs of the 44-day Patriotic War (Working Day)." },
                 "2026-11-12": { name: "Constitution Day", nonWorking: false, description: "Adoption of the Constitution of independent Azerbaijan in 1995 (Working Day)." },
@@ -821,6 +910,16 @@
             }
         };
 
+        // Category 3: Weekend days that are WORKING days (swapped with weekday off-days)
+        const WORKING_WEEKENDS = {
+            2024: {
+                "2024-01-07": { name: "Working Sunday", description: "Working day swapped with the off-days of Jan 4 and 5 (Cabinet of Ministers Decision No. 447)." },
+                "2024-04-06": { name: "Working Saturday", description: "Working day swapped with the off-day of Friday, Apr 12 (Cabinet of Ministers Decision No. 100)." },
+                "2024-12-28": { name: "Working Saturday", description: "Working day swapped with the off-day of Monday, Dec 30 (Cabinet of Ministers Decision No. 499)." },
+                "2024-12-29": { name: "Working Sunday", description: "Working day swapped with the off-day of Friday, Jan 3, 2025 (Cabinet of Ministers Decision No. 499)." }
+            }
+        };
+
         const MONTH_NAMES = [
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"
@@ -831,6 +930,8 @@
         /* ==========================================================================
            2. STATE & APPLICATION CONTROLLER
            ========================================================================== */
+        const MIN_YEAR = 2024;
+        const MAX_YEAR = 2027;
         let currentYear = 2026;
         const todayDate = new Date();
         const todayYear = todayDate.getFullYear();
@@ -892,12 +993,12 @@
             prevYearLabel.textContent = currentYear - 1;
             nextYearLabel.textContent = currentYear + 1;
 
-            // Enable/Disable year buttons if beyond 2026-2027 bounds
-            prevYearBtn.style.opacity = currentYear <= 2026 ? "0.5" : "1";
-            prevYearBtn.style.pointerEvents = currentYear <= 2026 ? "none" : "auto";
+            // Enable/Disable year buttons if beyond 2024-2027 bounds
+            prevYearBtn.style.opacity = currentYear <= MIN_YEAR ? "0.5" : "1";
+            prevYearBtn.style.pointerEvents = currentYear <= MIN_YEAR ? "none" : "auto";
 
-            nextYearBtn.style.opacity = currentYear >= 2027 ? "0.5" : "1";
-            nextYearBtn.style.pointerEvents = currentYear >= 2027 ? "none" : "auto";
+            nextYearBtn.style.opacity = currentYear >= MAX_YEAR ? "0.5" : "1";
+            nextYearBtn.style.pointerEvents = currentYear >= MAX_YEAR ? "none" : "auto";
 
             // Calculate stats
             const hCount = Object.keys(HOLIDAYS[currentYear] || {}).length;
@@ -928,7 +1029,16 @@
                 };
             }
 
-            // PRIORITY 3: Weekend
+            // PRIORITY 3: Weekend day that is swapped into a working day
+            if (WORKING_WEEKENDS[year] && WORKING_WEEKENDS[year][formattedDate]) {
+                return {
+                    type: 'workday',
+                    data: { ...WORKING_WEEKENDS[year][formattedDate], nonWorking: false, swapped: true },
+                    formattedDate
+                };
+            }
+
+            // PRIORITY 4: Weekend
             if (isWeekend) {
                 return {
                     type: 'weekend',
@@ -937,7 +1047,7 @@
                 };
             }
 
-            // PRIORITY 4: Normal Workday
+            // PRIORITY 5: Normal Workday
             return {
                 type: 'workday',
                 data: { name: 'Working Day', nonWorking: false },
@@ -1012,7 +1122,7 @@
                 const dayInfo = getDayType(year, month, day, dayOfWeek);
 
                 const cell = document.createElement('div');
-                cell.className = `day-cell ${dayInfo.type}`;
+                cell.className = `day-cell ${dayInfo.type}${dayInfo.data.swapped ? ' swapped' : ''}`;
                 cell.textContent = day;
 
                 // Check Today
@@ -1021,7 +1131,7 @@
                 }
 
                 // Add indicator icon dot for holiday or special day
-                if (dayInfo.type === 'holiday' || dayInfo.type === 'special') {
+                if (dayInfo.type === 'holiday' || dayInfo.type === 'special' || dayInfo.data.swapped) {
                     const iconDot = document.createElement('div');
                     iconDot.className = 'day-icon';
                     cell.appendChild(iconDot);
@@ -1029,7 +1139,7 @@
 
                 // Click Handler for Popups (Normal workdays do not open popups per specs)
                 cell.addEventListener('click', () => {
-                    if (dayInfo.type !== 'workday') {
+                    if (dayInfo.type !== 'workday' || dayInfo.data.swapped) {
                         showPopup(dayInfo, year, month, day);
                     }
                 });
@@ -1062,14 +1172,22 @@
                 popupDescription.textContent = dayInfo.data.description || "This is an official public non-working holiday in Azerbaijan.";
             } 
             else if (dayInfo.type === 'special') {
-                // EXPLICIT REQUIREMENT FOR SPECIAL WORKING DAYS (e.g., 20 January)
+                // Special working days (e.g., Constitution Day)
                 popupBadge.textContent = "Special Day";
                 popupTitle.textContent = dayInfo.data.name;
                 popupDate.textContent = fullDateString;
                 popupStatusIcon.textContent = "🕯️";
-                popupStatusValue.textContent = "Working Day (Commemoration)";
+                popupStatusValue.textContent = [0, 6].includes(dateObj.getDay()) ? "Commemoration Day (falls on a weekend)" : "Working Day (Commemoration)";
                 popupDescription.textContent = dayInfo.data.description || "Special date of national significance. This day remains an official working day.";
             } 
+            else if (dayInfo.type === 'workday') {
+                popupBadge.textContent = "Transferred Working Day";
+                popupTitle.textContent = dayInfo.data.name;
+                popupDate.textContent = fullDateString;
+                popupStatusIcon.textContent = "💼";
+                popupStatusValue.textContent = "Working Day (Weekend Swap)";
+                popupDescription.textContent = dayInfo.data.description;
+            }
             else if (dayInfo.type === 'weekend') {
                 popupBadge.textContent = "Weekend";
                 popupTitle.textContent = dayInfo.data.name;
@@ -1092,21 +1210,21 @@
 
         function setupEventListeners() {
             prevYearBtn.addEventListener('click', () => {
-                if (currentYear > 2026) {
+                if (currentYear > MIN_YEAR) {
                     currentYear--;
                     renderCalendar(currentYear);
                 }
             });
 
             nextYearBtn.addEventListener('click', () => {
-                if (currentYear < 2027) {
+                if (currentYear < MAX_YEAR) {
                     currentYear++;
                     renderCalendar(currentYear);
                 }
             });
 
             todayBtn.addEventListener('click', () => {
-                if (todayYear === 2026 || todayYear === 2027) {
+                if (todayYear >= MIN_YEAR && todayYear <= MAX_YEAR) {
                     if (currentYear !== todayYear) {
                         currentYear = todayYear;
                         renderCalendar(currentYear);
@@ -1146,7 +1264,7 @@
             let selectedMonth = todayMonth;
             try {
                 const saved = JSON.parse(localStorage.getItem('perashki:calendar:v1') || 'null');
-                if (saved && saved.version === 1 && [2026, 2027].includes(saved.year)) {
+                if (saved && saved.version === 1 && saved.year >= MIN_YEAR && saved.year <= MAX_YEAR) {
                     currentYear = saved.year;
                     renderCalendar(currentYear);
                     if (Number.isInteger(saved.month) && saved.month >= 0 && saved.month < 12) selectedMonth = saved.month;
