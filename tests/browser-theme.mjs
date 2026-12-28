@@ -47,6 +47,16 @@ try {
     await expect.poll(() => body.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(250, 251, 249)');
     await page.locator(`iframe[title="${name}"]`).screenshot({ path: new URL(`${id}-light.png`, shots).pathname });
   }
+  await page.getByRole('navigation').getByRole('link', { name: 'Təqvim', exact: true }).click();
+  const calendar = page.frameLocator('iframe[title="Təqvim"]');
+  await expect(calendar.locator('#calendarThemeBtn')).toHaveText('Dark mode');
+  await calendar.locator('#calendarThemeBtn').click();
+  await expect(calendar.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(calendar.locator('#calendarThemeBtn')).toHaveText('Light mode');
+  await calendar.locator('#calendarThemeBtn').click();
+  await expect(calendar.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('navigation').getByRole('link', { name: 'Overtimer', exact: true }).click();
   await page.frameLocator('iframe[title="Overtimer"]').getByRole('button', { name: 'Tünd rejimə keç', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
