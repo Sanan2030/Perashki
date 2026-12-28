@@ -48,8 +48,15 @@ try {
   await page.getByRole('navigation').getByRole('link', { name: 'Təqvim', exact: true }).click();
   const calendar = page.frameLocator('iframe[title="Təqvim"]');
   await expect(calendar.locator('.month-card')).toHaveCount(12);
-  await calendar.locator('#nextYearBtn').click();
+  if (await calendar.locator('#currentYearDisplay').textContent() === '2026') await calendar.locator('#nextYearBtn').click();
   await expect(calendar.locator('#currentYearDisplay')).toHaveText('2027');
+  await expect(calendar.locator('#statWorkdays')).toHaveText('241 Days');
+  await expect(calendar.locator('#statWorkHours')).toHaveText('1922 h');
+  await expect(calendar.locator('#statDaysOff')).toHaveText('124 Days');
+  await expect(calendar.locator('[data-date="2027-01-20"]')).toHaveClass(/holiday/);
+  await expect(calendar.locator('[data-date="2027-03-09"]')).toHaveClass(/holiday/);
+  await expect(calendar.locator('[data-date="2027-03-19"]')).toHaveClass(/shortened/);
+  await expect(calendar.locator('[data-date="2027-05-18"]')).toHaveClass(/holiday/);
   await calendar.locator('#prevYearBtn').click();
   await expect(calendar.locator('#currentYearDisplay')).toHaveText('2026');
   console.log('PASS uploaded calendar, 12 months, year navigation');

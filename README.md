@@ -101,4 +101,4 @@ Orijinal tətbiqlərin kodu, sənədləri, testləri, bildirişləri və lockfil
 
 Tətbiqlərin API-ləri və testləri öz servis qovluqlarında saxlanır. Hər tətbiq öz lockfile-ı ilə quraşdırılır. Ortaq JSON yoxlayıcıları portal build-i zamanı mənbə parserlərindən hazırlanır; portalın öz Zod asılılığı ayrıca sabitlənib.
 
-Təqvimin verilmiş bayram məlumatları və funksiyaları saxlanıb; görünüş vəziyyətinin ehtiyat nüsxəyə daxil edilməsi və ortaq tema əlavə olunub. Bayram məlumatlarına ayrıca məzmun yoxlaması aparılmayıb.
+Təqvimdə 2027-ci il üçün [ƏƏSMN-nin təsdiqlədiyi istehsalat təqvimi](https://sosial.gov.az/az/faydali/istehsalat-teqvimi/2027-ci-ilin-istehsalat-teqvimi) tətbiq olunur: beşgünlük, 40 saatlıq iş həftəsi, 241 iş günü, 124 qeyri-iş günü, 6 qısaldılmış iş günü və 1922 saatlıq illik norma. Aylıq norma günlərin statusundan hesablanır və testlə rəsmi cədvələ qarşı yoxlanır. 2026-cı ilin çatışmayan qeyri-iş günləri də rəsmi mənbəyə uyğun düzəldilib; əvvəlki görünüş vəziyyəti və tema qorunur.
